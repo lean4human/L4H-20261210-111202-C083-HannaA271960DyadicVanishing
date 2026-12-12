@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ have zero constant term and linear coefficient $1$, and suppose that\n$$\nA(x)^2=A\\!\\left((x+2A(x)^2)^2\\right).\n$$\nHanna conjectured that for every such $A$, every integer $n\\ge 2$, and every integer $k$ with $0\\le k\\le n-2$,\n$$\n[x^{2^n-2^k}]\\left(\\frac{x}{A(x)}\\right)^{2^n}=0.\n$$",
           "title": "Hanna’s dyadic vanishing conjecture for OEIS A271960",
-          "value": "The conjecture specifies an infinite pattern of zero coefficients in powers of the reciprocal of a normalized generating series defined by a composition equation."
+          "value": "The conjecture describes an infinite pattern of vanishing coefficients among powers of the reciprocal of the series obtained by dividing the normalized generating series by its variable."
         },
         "zh": {
           "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 的常数项为 $0$、一次项系数为 $1$，并满足\n$$\nA(x)^2=A\\!\\left((x+2A(x)^2)^2\\right).\n$$\nHanna 猜想，对每个这样的 $A$、每个整数 $n\\ge 2$ 及每个满足 $0\\le k\\le n-2$ 的整数 $k$，都有\n$$\n[x^{2^n-2^k}]\\left(\\frac{x}{A(x)}\\right)^{2^n}=0.\n$$",
           "title": "Hanna 关于 OEIS A271960 的二幂指标系数消失猜想",
-          "value": "这个猜想给出由复合方程定义的归一化生成级数取倒数后再取幂时，一族随二幂指数变化的零系数。"
+          "value": "将归一化生成级数除以变量，再取所得级数的乘法逆元。猜想描述该逆元的各次幂中由二的幂指定的一族零系数。"
         }
       },
       "source": {
@@ -30,9 +30,9 @@
         ],
         "locator": "OEIS A271960, COMMENTS, sole item, signed Paul D. Hanna on January 16, 2026. The entry name and EXAMPLE give the defining equation, and OFFSET and EXAMPLE specify the normalization.",
         "path": "README.md",
-        "prior_credit": "Paul D. Hanna posed the conjecture in the OEIS. TrureTuring proved the full vanishing assertion for every normalized rational solution in D5.S3.Combinatorics.PowerSeries.HannaA271960DyadicVanishing.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
-        "revision": "c071a2f23ee9ea246a59380183d829d533a83526",
-        "sha256": "d04db9a44f4c6183075a0866d11b5398c3dc040188344617709381257151ed97"
+        "prior_credit": "Paul D. Hanna posed the conjecture in the OEIS. Trureturing proved the full coefficient vanishing assertion for every normalized rational solution.",
+        "revision": "74e296db1e05806fe4492540b38273d45175bf2d",
+        "sha256": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727"
       },
       "state": "preparing",
       "target_digest": "ec63465d17ea63e2e9cdcd445b75c2f5613891786b2e821d8626193976dc4903"
