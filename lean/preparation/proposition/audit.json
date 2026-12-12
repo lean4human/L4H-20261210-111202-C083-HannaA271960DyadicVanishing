@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero drops out when dividing by the variable, and the old degree one becomes the new constant coefficient.",
+      "clause": "normalized-rational-series",
+      "conclusion": "The coefficient vanishing assertion applies to every series with the two normalization conditions and the defining equation.",
+      "definitions": "The constant and linear coefficients are the coefficients in degrees zero and one.",
+      "dependencies": "Mathlib formal power series supply both the constant coefficient and ordinary coefficient operators.",
+      "hypotheses": "The generating series has constant coefficient zero and linear coefficient one, as specified by the leading term and offset.",
+      "nonvacuity": "The first conjunct of the fixed upstream theorem gives a solution satisfying both of the normalization conditions.",
+      "quantifiers": "Each rational formal series is universally quantified and checked for normalization.",
+      "scope_and_credit": "Hanna’s OEIS example and offset establish the normalization for the generating series in his conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term of the inner square is zero, and its sum has the parameter fixed at two.",
+      "clause": "composition-equation",
+      "conclusion": "The vanishing equality is required for all normalized series satisfying this equation.",
+      "definitions": "The inner series squares the sum of the variable and twice the square of the generating series. The generating series is the outer series.",
+      "dependencies": "Mathlib substitution takes the inner series as its first argument and the outer series as its second argument.",
+      "hypotheses": "Equality of the two formal series is conjoined with the two normalization conditions.",
+      "nonvacuity": "The inner series has zero constant coefficient, permitting formal composition. Upstream separately supplies a normalized solution.",
+      "quantifiers": "The defining equation is checked for the same arbitrary series appearing in the universal conclusion.",
+      "scope_and_credit": "The entry name and example state the composition equation, which also appears in the fixed Blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shifted degree zero the new coefficient is the old linear coefficient, which equals one.",
+      "clause": "shifted-unit-and-inverse",
+      "conclusion": "The resulting inverse is raised to the specified power before the target extracts the indicated ordinary coefficient.",
+      "definitions": "The new coefficient at each index is the original coefficient at the next index. The new series is inverted multiplicatively.",
+      "dependencies": "Mathlib supplies the coefficient construction and the inverse operation on rational formal power series.",
+      "hypotheses": "Zero constant coefficient permits division by the variable, and linear coefficient one makes the shifted series a unit.",
+      "nonvacuity": "Each normalized solution yields an invertible shifted series. The first conjunct upstream witnesses such a solution.",
+      "quantifiers": "For each eligible series, its shifted series is specified by its coefficients at every natural index.",
+      "scope_and_credit": "The quotient in Hanna’s signed comment has this interpretation in the frozen assumptions and fixed Blueprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At first index two the second index is zero. The second index one below the first is outside the stated range.",
+      "clause": "universal-index-range",
+      "conclusion": "Every admitted pair requires the corresponding ordinary coefficient to vanish.",
+      "definitions": "The natural number binders implement the integer indices satisfying the explicit nonnegative lower bounds in the statement.",
+      "dependencies": "The two guards make natural subtraction agree with integer subtraction for the bound and for the difference of powers of two.",
+      "hypotheses": "The first index is at least two and the second ranges inclusively from zero to two below the first.",
+      "nonvacuity": "The index constraints admit the pair with first index two and second index zero, and the fixed theorem supplies an eligible series.",
+      "quantifiers": "The two indices range universally for every series satisfying the generating function predicate.",
+      "scope_and_credit": "The guards express the full range in the signed comment. The archive treats its excluded next index as a follow-up.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest first index, the series is the fourth power of the reciprocal and the required degree is three.",
+      "clause": "dyadic-coefficient-vanishing",
+      "conclusion": "The extracted ordinary coefficient equals zero, which is the affirmative vanishing statement in Hanna’s comment.",
+      "definitions": "The coefficient index is the difference of the two powers of two. The exponent of the entire reciprocal is the power of two for the first index.",
+      "dependencies": "Mathlib provides ordinary coefficient extraction and the local inverse defines the base of the power. The second upstream conjunct supplies the equality.",
+      "hypotheses": "The coefficient assertion is conditioned on normalization, the defining equation and the two bounds on the indices.",
+      "nonvacuity": "The first upstream conjunct supplies an eligible series and the index bounds allow arbitrarily large first indices.",
+      "quantifiers": "The equality holds for each normalized solution and every index pair satisfying the bounds.",
+      "scope_and_credit": "The assertion comes from Paul D. Hanna. The fixed Trureturing theorem proves exactly this universal assertion in its second conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "34dd4ffb6905688c9e9f486586d3f4da3ad4ddd7b9c4e63d9ff12f9ab4b76fdc",
+  "repository": "lean4human/L4H-20261210-111202-C083-HannaA271960DyadicVanishing",
+  "reviewer_operation": "site-review-Wk0dHVO47DwGUhyYv78hemGLasfVHDLS1wPwCw11bKc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hanna’s conjecture is the sole signed comment of OEIS entry A271960. The entry name and example specify the composition equation, and the offset and example give the normalization. The five clauses account for the normalized rational series, the defining equation, the quotient, all index bounds, and the vanishing conclusion. The archived boundary and parameter discussion supplies subsequent follow-ups. The universal assertion matches the second conjunct of the fixed upstream theorem.",
+  "source_digest": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727",
+  "target_id": "proposition"
+}

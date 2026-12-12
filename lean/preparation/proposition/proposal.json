@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ have zero constant term and linear coefficient $1$",
+      "id": "normalized-rational-series",
+      "lean_fragment": "def HannaA271960Target.IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\n$$\nA(x)^2=A\\!\\left((x+2A(x)^2)^2\\right).\n$$",
+      "id": "composition-equation",
+      "lean_fragment": "A ^ 2 = PowerSeries.subst ((PowerSeries.X + 2 * A ^ 2) ^ 2 : PowerSeries ℚ) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $A(x)/x$ has constant term $1$, the quotient $x/A(x)$ denotes its multiplicative inverse in $\\mathbb{Q}[[x]]$.",
+      "id": "shifted-unit-and-inverse",
+      "lean_fragment": "(PowerSeries.mk fun j => PowerSeries.coeff (j + 1) A)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every such $A$, every integer $n\\ge 2$, and every integer $k$ with $0\\le k\\le n-2$,",
+      "id": "universal-index-range",
+      "lean_fragment": "∀ A : PowerSeries ℚ, HannaA271960Target.IsGF A →\n    ∀ n k : ℕ, 2 ≤ n → k ≤ n - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\n$$\n[x^{2^n-2^k}]\\left(\\frac{x}{A(x)}\\right)^{2^n}=0.\n$$",
+      "id": "dyadic-coefficient-vanishing",
+      "lean_fragment": "PowerSeries.coeff (2 ^ n - 2 ^ k) (HannaA271960Target.xOverA A ^ (2 ^ n)) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74e296db1e05806fe4492540b38273d45175bf2d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the rational formal series equation and its normalization, and requires the specified coefficient to vanish for every eligible series and every permitted index pair.",
+      "credit": "Paul D. Hanna posed the conjecture in the sole comment of OEIS entry A271960 on January 16, 2026. Trureturing proved the full vanishing assertion and also established existence of a normalized solution.",
+      "motivation": "The conjecture specifies an infinite family of zero coefficients in powers of the multiplicative inverse of the series obtained by dividing the normalized generating series by its variable.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ have zero constant term and linear coefficient $1$, and suppose that\n$$\nA(x)^2=A\\!\\left((x+2A(x)^2)^2\\right).\n$$\nHanna conjectured that for every such $A$, every integer $n\\ge 2$, and every integer $k$ with $0\\le k\\le n-2$,\n$$\n[x^{2^n-2^k}]\\left(\\frac{x}{A(x)}\\right)^{2^n}=0.\n$$",
+      "title": "Hanna’s dyadic vanishing conjecture for OEIS A271960"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确表达有理形式幂级数的复合方程和归一化条件，并对每个满足条件的级数及每对允许的指标断言相应系数为零。",
+      "credit": "Paul D. Hanna 于二零二六年一月十六日在整数数列在线百科全书 A271960 的唯一一条评论中提出这个猜想。Trureturing 证明了完整的系数消失断言，并另行证明了归一化解的存在性。",
+      "motivation": "先将归一化生成级数除以变量，再取所得级数的乘法逆元。猜想指出，该逆元的各次幂含有一族由二的幂指定的零系数。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 的常数项为 $0$、一次项系数为 $1$，并满足\n$$\nA(x)^2=A\\!\\left((x+2A(x)^2)^2\\right).\n$$\nHanna 猜想，对每个这样的 $A$、每个整数 $n\\ge 2$ 及每个满足 $0\\le k\\le n-2$ 的整数 $k$，都有\n$$\n[x^{2^n-2^k}]\\left(\\frac{x}{A(x)}\\right)^{2^n}=0.\n$$",
+      "title": "Hanna 关于 OEIS A271960 的二幂指标系数消失猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111202-C083-HannaA271960DyadicVanishing",
+  "review_scope": {
+    "boundary_cases": "The smallest first index is two, admitting only second index zero. Both inclusive endpoints are kept throughout and the next index is excluded.",
+    "correspondence": {
+      "conclusion": "The ordinary coefficient at the difference of the specified powers of two is zero in the reciprocal raised to the power of two specified by the first index.",
+      "correspondence": "The series predicate combines the equation and normalization. The types and bounds give the index domain, and the coefficient operation states the original equality.",
+      "definitions": "The coefficient is ordinary coefficient extraction. The quotient is the multiplicative inverse of the series obtained by dividing by the variable.",
+      "hypotheses": "A rational formal series has constant coefficient zero and linear coefficient one, satisfies the specified composition equation, and is considered at the two indices in Hanna’s range.",
+      "reviewer": "site-review-Wk0dHVO47DwGUhyYv78hemGLasfVHDLS1wPwCw11bKc",
+      "scope": "The target states the complete universal vanishing assertion. The upstream theorem packages it with a separate existence result, and the citation selects the universal conjunct.",
+      "source_statement": "The only signed conjecture in OEIS entry A271960 concerns vanishing at a dyadic coefficient index. The name and example give the equation, and the offset and example give the normalization."
+    },
+    "dependencies": "The target uses Mathlib operations on rational formal power series. The proof imports the fixed Trureturing declaration and selects its universal conjunct.",
+    "domains": "The generating series have rational coefficients. The lower bounds make the two integer indices exactly the natural indices used in the Lean target.",
+    "nonvacuity": "The normalization yields a unit after shifting and permits the indicated composition. The registered upstream theorem separately proves existence of a normalized solution.",
+    "preparer": "site-publication-74e296db1e05806fe4492540b38273d45175bf2d",
+    "reviewer": "site-review-Wk0dHVO47DwGUhyYv78hemGLasfVHDLS1wPwCw11bKc",
+    "source_sha256": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727",
+    "target_digest": "ec63465d17ea63e2e9cdcd445b75c2f5613891786b2e821d8626193976dc4903"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A271960, COMMENTS, sole item, signed Paul D. Hanna on January 16, 2026. The entry name and EXAMPLE give the defining equation, and OFFSET and EXAMPLE specify the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in the OEIS. Trureturing proved the full coefficient vanishing assertion for every normalized rational solution.",
+    "revision": "74e296db1e05806fe4492540b38273d45175bf2d",
+    "sha256": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727"
+  },
+  "source_digest": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727",
+  "sources": {
+    "README.md": {
+      "sha256": "cc7a095aa8007026f7256a3fb540704c8cf2892397e16eda367ea92b4d87f727"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HannaA271960Target.IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1 ∧\n    A ^ 2 = PowerSeries.subst ((PowerSeries.X + 2 * A ^ 2) ^ 2 : PowerSeries ℚ) A\n\nnoncomputable def HannaA271960Target.xOverA (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  (PowerSeries.mk fun j => PowerSeries.coeff (j + 1) A)⁻¹\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, HannaA271960Target.IsGF A →\n    ∀ n k : ℕ, 2 ≤ n → k ≤ n - 2 →\n      PowerSeries.coeff (2 ^ n - 2 ^ k) (HannaA271960Target.xOverA A ^ (2 ^ n)) = 0\n",
+    "state": "preparing",
+    "target_digest": "ec63465d17ea63e2e9cdcd445b75c2f5613891786b2e821d8626193976dc4903"
+  },
+  "target_id": "proposition"
+}
